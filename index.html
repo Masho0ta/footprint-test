@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a stranger can learn about you in five minutes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <!-- 1. Landing -->
+  <section id="landing" aria-labelledby="title">
+    <h1 id="title" tabindex="-1">What a stranger can learn about you in five minutes</h1>
+    <button id="start" class="panel" type="button">
+      <span class="panel-label">Open the file</span>
+      <span class="panel-sub">10 short scenarios, about 4 minutes, fully anonymous</span>
+    </button>
+    <p class="privacy">Your answers never leave this browser. Nothing is sent, saved or tracked.</p>
+  </section>
+
+  <!-- 2. Assessment -->
+  <section id="quiz" hidden aria-label="Assessment">
+    <div class="hud">
+      <div class="hud-row"><p id="progress-text" class="small"></p><p class="small obs" id="obs">Observations: <b id="obs-n">0</b></p></div>
+      <div id="progress" class="bar" role="progressbar" aria-label="Progress" aria-valuemin="1" aria-valuemax="10"><span></span></div>
+      <div class="prox">
+        <div class="track" aria-hidden="true"><svg class="figure" viewBox="0 0 44 44" role="img" aria-label="Stranger"><circle cx="22" cy="13" r="8"/><path d="M5 43c0-11 7-17 17-17s17 6 17 17z"/></svg><span class="avatar">You</span></div>
+        <div class="prox-row"><p id="prox-cap" class="small" aria-live="polite"></p><p id="toast" class="toast" aria-hidden="true" hidden></p></div>
+      </div>
+    </div>
+    <div id="stage"><fieldset id="scenario">
+      <legend class="vh">Scenario</legend>
+      <p id="q-text" class="question" title="Click to show the full text"><span class="vh" id="q-full"></span><span id="q-type" aria-hidden="true"></span></p>
+      <div id="options" role="radiogroup" aria-labelledby="q-text"></div>
+    </fieldset>
+    <div id="reaction" aria-live="polite"></div></div>
+    <nav class="nav" aria-label="Navigation">
+      <button id="back" type="button" class="btn ghost">Back</button>
+      <button id="next" type="button" class="btn" disabled>Next</button>
+    </nav>
+    <label class="cues"><input type="checkbox" id="cues" checked> Sound and vibration cues (the stranger's thoughts and findings)</label>
+  </section>
+
+  <!-- 3. Results -->
+  <section id="results" hidden aria-labelledby="r-title">
+    <p class="small">Case file</p>
+    <h2 id="r-title" tabindex="-1">Subject: You</h2>
+    <div class="verdict">
+      <p class="score"><span id="score-anim" aria-hidden="true">0%</span><span class="vh" id="score">0%</span></p>
+      <div><p class="tier" id="tier"></p><p id="tier-sub"></p></div>
+    </div>
+    <svg id="folder" class="folder" viewBox="0 0 160 120" aria-hidden="true"><path class="draw" pathLength="1" d="M10 110V14h50l10 14h80v82z"/><path class="draw" style="--d:.7s" pathLength="1" d="M28 54h92M28 70h72M28 86h84"/></svg>
+    <h3>What the stranger learned</h3>
+    <ul id="learned" class="list"></ul>
+    <h3>What to do</h3>
+    <div id="fixes"></div>
+    <button id="restart" type="button" class="btn">Start again</button>
+  </section>
+</main>
+<!-- Fixed layer for the evidence card; sits above content, never receives clicks -->
+<div id="layer" aria-hidden="true"><div id="card" class="evidence" hidden><svg id="card-ico" class="ico" viewBox="0 0 24 24"></svg><div><p class="kick">What the stranger found</p><p class="head" id="card-head"></p></div></div></div>
+<script src="script.js"></script>
+</body>
+</html>
